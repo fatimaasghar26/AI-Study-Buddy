@@ -149,6 +149,11 @@ function setupProfileForm(userId) {
   document.getElementById('pfpInput').addEventListener('change', (event) => {
     const file = event.target.files[0];
     if (!file) return;
+    if (file.size > 500 * 1024) {
+      alert('Please choose a photo smaller than 500 KB.');
+      event.target.value = '';
+      return;
+    }
 
     const reader = new FileReader();
     reader.onload = (e) => {
@@ -158,11 +163,12 @@ function setupProfileForm(userId) {
   });
 
   document.getElementById('saveProfileBtn').addEventListener('click', async () => {
-    const { error } = await db.from('profiles').update({
+    const { error } = await db.from('profiles').upsert({
+      id: userId,
       first_name: document.getElementById('firstNameInput').value.trim(),
       last_name: document.getElementById('lastNameInput').value.trim(),
       avatar_url: document.getElementById('pfpPreview').src || ''
-    }).eq('id', userId);
+    });
 
     if (error) {
       alert('Could not save profile: ' + error.message);
@@ -191,14 +197,18 @@ document.getElementById('deleteAccountBtn').addEventListener('click', async () =
         return;
     }
 
-    const response = await fetch('/api/delete-account', {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` }
-    });
-    const result = await response.json();
-
-    if (!response.ok) {
-        alert('Could not delete account: ' + (result?.error || 'Unknown error'));
+    try {
+        const response = await fetch('/api/delete-account', {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!response.ok) {
+            const result = await response.json().catch(() => ({}));
+            alert('Could not delete account: ' + (result.error || 'Unknown error'));
+            return;
+        }
+    } catch {
+        alert('Could not delete account. Check your connection and try again.');
         return;
     }
 
@@ -219,6 +229,20 @@ async function changePassword() {
   }
   if (newPass !== confirmPass) {
     alert('New passwords do not match.');
+    return;
+  }
+
+  const { data: { session } } = await db.auth.getSession();
+  if (!session) {
+    alert('Please log in again.');
+    return;
+  }
+  const { error: currentError } = await db.auth.signInWithPassword({
+    email: session.user.email,
+    password: current
+  });
+  if (currentError) {
+    alert('Current password is incorrect.');
     return;
   }
 

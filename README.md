@@ -12,7 +12,7 @@ AI Study Buddy is a lightweight, all-in-one web app for students — ask study q
 
 ![Backend](https://img.shields.io/badge/backend-Vercel%20Serverless-black)
 
-![AI](https://img.shields.io/badge/AI-Groq%20(Llama%203.3%2070B)-orange)
+![AI](https://img.shields.io/badge/AI-Groq%20(gpt--oss%20120B)-orange)
 
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -22,7 +22,7 @@ AI Study Buddy is a lightweight, all-in-one web app for students — ask study q
 
 | Feature | Description |
 |---|---|
-| 🤖 **AI Chat** | Ask study questions and get clear, step-by-step explanations, powered by Groq's Llama 3.3 70B model. |
+| 🤖 **AI Chat** | Ask study questions and get clear, step-by-step explanations, powered by OpenAI's gpt-oss-120b model on Groq. |
 | 🗂️ **Study Planner** | Add tasks with subject, due date, and priority. Filter by all / pending / done. |
 | ⏱️ **Study Timer** | Pomodoro-style focus timer with custom session lengths and a session log. |
 | 👤 **Account** | Sign up, log in, edit your profile, change password, and delete your account. |
@@ -34,7 +34,7 @@ AI Study Buddy is a lightweight, all-in-one web app for students — ask study q
 
 - **Frontend:** Vanilla HTML, CSS, and JavaScript (no framework, no build step)
 - **Backend:** Vercel Serverless Function (`/api/groq-chat.js`) acting as a secure proxy to the Groq API
-- **AI Model:** [Groq](https://groq.com/) — `llama-3.3-70b-versatile`
+- **AI Model:** [Groq](https://groq.com/) — `openai/gpt-oss-120b`
 - **Markdown Rendering:** [marked.js](https://marked.js.org/) for formatting AI responses
 - **Storage:** Browser `localStorage` / `sessionStorage` (see [Known Limitations](#-known-limitations))
 - **Hosting:** [Vercel](https://vercel.com/)

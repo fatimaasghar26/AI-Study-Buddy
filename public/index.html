@@ -100,22 +100,16 @@
     <p>&copy; 2026 AI Study Buddy. Built for late-night study sessions.</p>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabaseClient.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const loggedIn = sessionStorage.getItem('loggedIn') === 'true';
-      const email = sessionStorage.getItem('userEmail');
-
-      if (loggedIn && email) {
-        const users = JSON.parse(localStorage.getItem('registeredUsers')) || {};
-        const firstName = users[email]?.profile?.firstName;
-        const name = firstName ? firstName : email.split('@')[0];
-
-        document.getElementById('heroTitle').textContent = `Welcome back, ${name}.`;
-        document.getElementById('heroSub').textContent =
-          'Pick up where you left off — jump into a chat, check your planner, or start a focus session.';
-        document.getElementById('ctaSecondary').textContent = 'View Account';
-        document.getElementById('ctaSecondary').href = 'Account.html';
-      }
+    db.auth.getSession().then(({ data }) => {
+      const user = data.session?.user;
+      if (!user) return;
+      document.getElementById('heroTitle').textContent = `Welcome back, ${user.email.split('@')[0]}.`;
+      document.getElementById('heroSub').textContent =
+        'Pick up where you left off — jump into a chat, check your planner, or start a focus session.';
+      document.getElementById('ctaSecondary').textContent = 'View Account';
     });
   </script>
 <script src="nav-toggle.js"></script>

@@ -92,10 +92,11 @@ export default async function handler(req, res) {
         Authorization: `Bearer ${apiKey}`
       },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: 'openai/gpt-oss-120b',
         messages: finalMessages,
         temperature: 0.7,
-        max_tokens: 1024
+        reasoning_effort: 'low',
+        max_completion_tokens: 2048
       })
     });
 

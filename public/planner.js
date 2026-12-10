@@ -78,7 +78,7 @@ async function addTask() {
 }
 
 async function toggleDone(id) {
-  const task = tasks.find(t => t.id === id);
+  const task = tasks.find(t => String(t.id) === String(id));
   if (!task) return;
 
   const newDone = !task.done;
@@ -101,7 +101,7 @@ async function deleteTask(id) {
     return;
   }
 
-  tasks = tasks.filter(t => t.id !== id);
+  tasks = tasks.filter(t => String(t.id) !== String(id));
   renderTasks();
 }
 
@@ -131,14 +131,14 @@ function renderTasks() {
 
     let dateStr = '';
     if (task.date) {
-      let d = new Date(task.date);
+      let d = new Date(task.date + 'T00:00:00');
       dateStr = d.toDateString();
     }
-    let priorityClass = 'priority-' + task.priority.toLowerCase();
+    let priorityClass = 'priority-' + String(task.priority || 'Medium').toLowerCase();
     card.innerHTML = `
       <div>
         <input type="checkbox" ${task.done ? 'checked' : ''}
-          onchange="toggleDone(${task.id})">
+          onchange="toggleDone('${task.id}')">
         <span style="${task.done ? 'text-decoration:line-through;' : ''}">
           ${escapeHTML(task.name)}
         </span>
@@ -151,7 +151,7 @@ function renderTasks() {
 
       <div>
         <span class="${priorityClass}">${task.priority}</span>
-        <button class="delete-btn" onclick="deleteTask(${task.id})" title="Delete task">X</button>
+        <button class="delete-btn" onclick="deleteTask('${task.id}')" title="Delete task">X</button>
       </div>
     `;
 
@@ -160,7 +160,7 @@ function renderTasks() {
 }
 
 function escapeHTML(str) {
-  return str
+  return String(str || '')
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")

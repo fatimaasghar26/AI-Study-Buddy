@@ -55,7 +55,8 @@ function getSettings() {
     if (!work) work = focusTime;
   }
 
-  return { work: work, brk: brk };
+  maxSessions = Math.max(1, maxSessions);
+  return { work: Math.max(1, work), brk: Math.max(1, brk) };
 }
 
 function updateDisplay() {
@@ -135,8 +136,10 @@ function startTimer() {
   if (timer != null) return;
   if (timeLeft == 0) loadPhase();
 
+  // Count from a fixed end time: browsers slow intervals in background tabs.
+  var endsAt = Date.now() + timeLeft * 1000;
   timer = setInterval(function () {
-    timeLeft--;
+    timeLeft = Math.max(0, Math.round((endsAt - Date.now()) / 1000));
     updateDisplay();
 
     if (timeLeft <= 0) {
